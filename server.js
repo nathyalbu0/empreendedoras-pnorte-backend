@@ -2,7 +2,6 @@ const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
 const connectDB = require('./config/db');
-require('dotenv').config();
 const eventRoutes = require('./routes/events');
 const documentRoutes = require('./routes/documents');
 const pollRoutes = require('./routes/polls');
@@ -11,7 +10,7 @@ const userRoutes = require('./routes/users');
 // 1. Carregar variáveis de ambiente ANTES de qualquer outra coisa
 dotenv.config();
 
-// --- TESTE DE DEBUG (Apague depois que funcionar) ---
+// --- TESTE DE DEBUG ---
 console.log('--- Verificando Configurações ---');
 console.log('Variável MONGODB_URI existe:', process.env.MONGODB_URI ? 'Sim ✅' : 'Não ❌');
 console.log('Porta configurada:', process.env.PORT);
@@ -25,11 +24,15 @@ const authRoutes = require('./routes/auth');
 
 const app = express();
 
-// 3. Middlewares
+// 3. Middlewares - CORS CORRIGIDO
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://127.0.0.1:5173'], // Aceita as duas variações do Vite
+  origin: [
+    'http://localhost:5173',
+    'http://127.0.0.1:5173',
+    'https://empreendedoras-pnorte.vercel.app'
+  ],
   credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
